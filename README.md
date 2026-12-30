@@ -43,6 +43,7 @@ system-scripts/
 ├── git-scripts/          # Git repository utilities
 ├── github/                # GitHub security and quality alert reporting
 ├── media-scripts/        # Photo library organization utilities
+├── security-scripts/     # Semgrep security scanning across repositories
 ├── tmux/                  # Enhanced tmux session management
 └── README.md            # This file
 ```
@@ -129,6 +130,29 @@ Utilities for managing multiple git repositories:
 - ✅ **Safe Updates**: Skips repositories with uncommitted changes
 - ✅ **Recursive Discovery**: Finds all git repos within a given path
 - ✅ **Clean Fetch**: Prunes deleted remote branches during fetch
+
+### 🔒 Security Scanning (`security-scripts/`)
+
+Semgrep security scanning across every local repository:
+
+- `semgrep-scan-all.sh` - Sync all repos, scan the excubatio scope with the
+  OWASP Top 10 ruleset, and write the aggregated findings report the OpenCode
+  Scanner agent triages
+
+**Typical workflow:**
+
+```bash
+npm run security:semgrep-scan                 # sync, scan, write the report
+```
+
+**Key Features:**
+
+- ✅ **Syncs First**: Pulls every repository to its default branch before
+  scanning
+- ✅ **Scoped**: Non-archived `excubatio` repositories only (`m11s`, the work
+  repository, excluded)
+- ✅ **Isolated Failures**: Per-repository timeouts and captured errors — one
+  broken repository never kills the run
 
 ### 📷 Media Utilities (`media-scripts/`)
 
@@ -294,6 +318,7 @@ All scripts include comprehensive logging:
 - [GitHub Security Report Documentation](github/README.md)
 - [Git Scripts Documentation](git-scripts/README.md)
 - [Media Scripts Documentation](media-scripts/README.md)
+- [Security Scripts Documentation](security-scripts/README.md)
 - [Tmux Scripts Documentation](tmux/README.md)
 
 ## 🤝 Contributing

@@ -20,6 +20,7 @@
     "github:security-report": "tsx github/src/security-report.ts",
     "git:clone-all": "bash git-scripts/clone-all.sh",
     "git:sync-all": "bash git-scripts/sync-all.sh",
+    "security:semgrep-scan": "bash security-scripts/semgrep-scan-all.sh",
     "config:runtime": "bash configuration/runtime-configurations.sh",
     "tmux:setup-main": "bash tmux/setup-main.sh",
     "tmux:setup-dev": "bash tmux/setup-dev.sh",
